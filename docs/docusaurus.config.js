@@ -4,10 +4,22 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
+import path from 'path';
+import {fileURLToPath} from 'url';
 import {themes as prismThemes} from 'prism-react-renderer';
-import packageConfig from "./config/index.js";
+import {packageConfig} from "./projectConfig";
+import {discordURL} from "./discordUrl";
+import changelogPagePlugin, {findChangelog} from "./plugins/changelog-page";
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
+
+// Serve changelog.md (any case, e.g. CHANGELOG.md as copied by scripts/copy-changelog.js)
+// from the site folder, next to introduction.md, as a /changelog page with a navbar link.
+// The page (plugins/changelog-page.js) and the link are added only when the file exists.
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
+const changelogNavItems = findChangelog(rootDir)
+    ? [{to: '/changelog', label: 'Changelog', position: 'left'}]
+    : [];
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -78,9 +90,14 @@ const config = {
         theme: {
           customCss: './src/css/custom.css',
         },
+        googleTagManager: {
+          containerId: 'GTM-5PVZSCQ6'
+        },
       }),
     ],
   ],
+
+  plugins: [changelogPagePlugin],
 
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
@@ -99,16 +116,16 @@ const config = {
         items: [
           {
             type: 'docSidebar',
-            sidebarId: 'tutorialSidebar',
+            sidebarId: 'documentationSidebar',
             position: 'left',
             label: 'Docs',
           },
-//          {to: '/blog', label: 'Blog', position: 'left'},
-            {
-                href: 'https://lm-commons.github.io',
-                label: 'LM-Commons',
-                position: 'right',
-            },
+          ...changelogNavItems,
+          {
+            href: 'https://lm-commons.github.io',
+            label: 'LM-Commons',
+            position: 'right',
+          },
           {
             href: 'https://github.com/lm-commons/'+packageConfig.projectName,
             label: 'GitHub',
@@ -124,7 +141,7 @@ const config = {
             items: [
               {
                 label: 'Discord',
-                to: 'https://discord.gg/nAAu7AhR',
+                to: discordURL,
               },
             ],
           },
@@ -133,7 +150,7 @@ const config = {
             items: [
               {
                 label: 'GitHub',
-                href: 'https://github.com/lmc-commons/package-repo',
+                href: `https://github.com/lm-commons/${packageConfig.projectName}`,
               },
             ],
           },

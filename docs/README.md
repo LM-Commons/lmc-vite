@@ -34,15 +34,15 @@ Copy the GitHub action workflows from the `/docs/github-actions` folder to the
 
 - `continuous-integration-docs.yml` performs a test build on push and pull
 requests to the `/docs` folder.
-- `deploy-to-gh-pages.yml` will run on manual dispatch to build and deploy to
+- `build-github-pages.yml` will run on manual dispatch to build and deploy to
 the `gh_pages` branch.
 
 ## Configuration
 
-Modify the file `config/index.js` to set package specific information:
+Modify the file `projectConfig.js` to set package specific information:
 
 ```javascript
-const packageConfig = {
+export const packageConfig = {
   packageName: 'lmc-package-name',  // e.g. lmc-authentication
   title: 'your package name', // e.g. LMC Authentication
   tagline: 'A tagline', // e.g. Authentication for Mezzio applications
